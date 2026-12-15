@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Platform-neutral code: the rally engine, settings model and screensaver logic.
+       No graphics and no Windows APIs, so it builds and tests on Linux too. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Pickleball.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Pickleball.Core.Tests" />
+  </ItemGroup>
+
+</Project>

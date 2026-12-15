@@ -95,7 +95,7 @@ Keep from the macOS design:
 
 Each phase ends with a merged pull request and green CI.
 
-**Phase 0: scaffold (1-2 sessions)**
+**Phase 0: scaffold (1-2 sessions)** (done)
 Solution layout, `.gitignore`, license, README, CI on `windows-latest` and `ubuntu-latest`.
 A `.scr` that handles `/s`, `/p` and `/c`, opens a black window per monitor and exits on input.
 

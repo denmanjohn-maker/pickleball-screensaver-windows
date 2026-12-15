@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  # The whole solution, Windows host included, compiles on Linux; the platform-neutral
+  # tests run here too, so a cloud session's results match CI.
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build
+        run: dotnet build PickleballScreensaver.slnx -c Release
+      - name: Test
+        run: dotnet test --solution PickleballScreensaver.slnx -c Release --no-build
+
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [win-x64, win-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Test
+        if: matrix.rid == 'win-x64'
+        run: dotnet test --solution PickleballScreensaver.slnx -c Release
+      - name: Publish ${{ matrix.rid }}
+        run: dotnet publish src/Pickleball.Screensaver -c Release -r ${{ matrix.rid }} -o artifacts/${{ matrix.rid }}
+      - name: Upload screensaver
+        uses: actions/upload-artifact@v4
+        with:
+          name: PickleballScreensaver-${{ matrix.rid }}
+          path: artifacts/${{ matrix.rid }}/PickleballScreensaver.scr
+          if-no-files-found: error
