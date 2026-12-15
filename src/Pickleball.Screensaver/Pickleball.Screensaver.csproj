@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The .scr host: command line, one window per monitor, exit on input, Options.
+       Windows-only; it compiles on Linux (EnableWindowsTargeting) but runs only on Windows. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <AssemblyName>PickleballScreensaver</AssemblyName>
+    <RootNamespace>Pickleball.Screensaver</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!-- `dotnet publish -r win-x64` (or win-arm64) makes one self-contained file. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pickleball.Core\Pickleball.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Windows recognizes a screensaver by its .scr extension; the file itself is an ordinary
+       executable. Copy the published .exe next to it as PickleballScreensaver.scr. -->
+  <Target Name="CopyScreensaverFile" AfterTargets="Publish">
+    <Copy SourceFiles="$(PublishDir)$(AssemblyName).exe"
+          DestinationFiles="$(PublishDir)$(AssemblyName).scr"
+          Condition="Exists('$(PublishDir)$(AssemblyName).exe')" />
+  </Target>
+
+</Project>

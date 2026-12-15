@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pickleball.Core/Pickleball.Core.csproj" />
+    <Project Path="src/Pickleball.Screensaver/Pickleball.Screensaver.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pickleball.Core.Tests/Pickleball.Core.Tests.csproj" />
+  </Folder>
+</Solution>
